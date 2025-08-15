@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
 
   const toggleEmptyState = () => {
     emptyImage.style.display =
-      taskList.children.length === 0 ? "block" : "none";
+    taskList.children.length === 0 ? "block" : "none";
     todoContainer.style.width = taskList.children.length > 0 ? "90%" : "50%";
   };
 
@@ -28,24 +28,24 @@ document.addEventListener("DOMContentLoaded", (event) => {
     }
   };
 
-  const saveTasktoLocalStorage = () => {                
-    const tasks = Array.from(taskList.querySelectorAll('li')).map(li => ({
-      text: li.querySelector('span').textContent,
-      completed: li.querySelector('.checkbox').checked,
+  const saveTasktoLocalStorage = () => {
+    const tasks = Array.from(taskList.querySelectorAll("li")).map((li) => ({
+      text: li.querySelector("span").textContent,
+      completed: li.querySelector(".checkbox").checked,
     }));
     // You may want to save 'tasks' to localStorage here
-    localStorage.setItem('tasks', JSON.stringify(tasks));
-  }
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  };
 
-  const loadTaskfromLocalStorage = () =>{
-    let savedTasks = localStorage.getItem('tasks');
+  const loadTaskfromLocalStorage = () => {
+    let savedTasks = localStorage.getItem("tasks");
     savedTasks = JSON.parse(savedTasks) || [];
-    savedTasks.forEach(({text, completed}) => {
+    savedTasks.forEach(({ text, completed }) => {
       addTask(text, completed, false);
-    })
+    });
     toggleEmptyState();
     updateProgress();
-  }
+  };
 
   const addTask = (task, completed = false, checkCompletion = true) => {
     const taskText = task || taskInput.value.trim();
@@ -116,11 +116,9 @@ document.addEventListener("DOMContentLoaded", (event) => {
       e.preventDefault();
       addTask();
     }
-    
   });
 
   loadTaskfromLocalStorage();
-
 });
 
 const showConfetti = () => {
